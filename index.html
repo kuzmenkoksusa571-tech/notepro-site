@@ -1,0 +1,281 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NotePro — Написання конспектів</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+    :root {
+      --black: #0a0a0a;
+      --yellow: #ffeb00;
+      --text: #f1f1f1;
+      --gray: #151515;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--black);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--gray);
+      border-bottom: 2px solid var(--yellow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 0 15px rgba(255, 235, 0, 0.2);
+    }
+
+    header h1 {
+      color: var(--yellow);
+      font-size: 24px;
+      font-weight: 700;
+      text-shadow: 0 0 8px var(--yellow), 0 0 12px var(--yellow);
+    }
+
+    nav a {
+      color: var(--text);
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--yellow);
+      text-shadow: 0 0 10px var(--yellow);
+    }
+
+    main {
+      padding-top: 100px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 70px 20px;
+      border-bottom: 1px solid #222;
+    }
+
+    h2 {
+      color: var(--yellow);
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 30px;
+      text-shadow: 0 0 10px var(--yellow), 0 0 20px var(--yellow);
+    }
+
+    p, li {
+      font-size: 17px;
+      margin-bottom: 12px;
+      text-align: justify;
+    }
+
+    ul { margin-left: 20px; }
+
+    .btn {
+      display: inline-block;
+      background: var(--yellow);
+      color: #000;
+      padding: 12px 28px;
+      border-radius: 30px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 0 15px var(--yellow), 0 0 30px rgba(255, 235, 0, 0.4);
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      box-shadow: 0 0 20px var(--yellow), 0 0 40px rgba(255, 235, 0, 0.6);
+    }
+
+    .center { text-align: center; margin-top: 20px; }
+
+    .card {
+      background: #111;
+      border: 1px solid #2d2d2d;
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(255, 235, 0, 0.1);
+    }
+
+    .card h3 {
+      color: var(--yellow);
+      margin-bottom: 10px;
+      text-align: center;
+      text-shadow: 0 0 10px var(--yellow);
+    }
+
+    footer {
+      background: var(--gray);
+      color: var(--yellow);
+      text-align: center;
+      padding: 30px 10px;
+      border-top: 2px solid var(--yellow);
+      box-shadow: 0 -2px 20px rgba(255, 235, 0, 0.3);
+    }
+
+    footer a {
+      color: var(--yellow);
+      text-decoration: none;
+      font-weight: 600;
+      text-shadow: 0 0 10px var(--yellow);
+    }
+
+    .muted { color: #ccc; font-size: 14px; margin-top: 8px; }
+
+    .copy-btn {
+      background: transparent;
+      border: 2px solid var(--yellow);
+      color: var(--yellow);
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 0 10px var(--yellow);
+    }
+
+    .copy-btn:hover {
+      background: var(--yellow);
+      color: #000;
+      box-shadow: 0 0 25px var(--yellow), 0 0 50px rgba(255, 235, 0, 0.6);
+    }
+
+    .card-number {
+      font-family: monospace;
+      background: #0f0f0f;
+      color: var(--yellow);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 18px;
+      margin: 10px auto;
+      width: fit-content;
+      border: 1px solid #333;
+      letter-spacing: 2px;
+      text-shadow: 0 0 10px var(--yellow);
+    }
+
+    /* Підсвітка при наведенні на секції */
+    section:hover {
+      box-shadow: inset 0 0 30px rgba(255, 235, 0, 0.05);
+      transition: box-shadow 0.3s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>NotePro</h1>
+    <nav>
+      <a href="#home">Головна</a>
+      <a href="#about">Про нас</a>
+      <a href="#services">Послуги</a>
+      <a href="#pricing">Ціни</a>
+      <a href="#contact">Контакти</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h2>Написання конспектів будь-якого формату</h2>
+      <p>
+        Ми допомагаємо створити конспекти, які структуровані, зрозумілі та готові до використання в навчанні або роботі.
+        Формати: PDF, DOCX, TXT, Markdown, Google Docs, PPTX. Професійно та швидко.
+      </p>
+      <div class="center">
+        <a class="btn" href="#contact">Замовити зараз</a>
+        <a class="btn" href="https://uk.wikipedia.org/wiki/Конспект" target="_blank">Дізнатися більше</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <h2>Про нас</h2>
+      <p>
+        Ми — команда освітніх ентузіастів, яка створює зрозумілі та логічні конспекти.
+        Наша мета — зробити навчання легшим, а матеріали — доступними. Ми адаптуємо стиль під ваші вимоги.
+      </p>
+      <div class="center">
+        <a class="btn" href="https://osvita.ua" target="_blank">Дізнатись про освіту</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <h2>Послуги</h2>
+      <ul>
+        <li>Конспекти лекцій та семінарів</li>
+        <li>Тези та короткі шпаргалки</li>
+        <li>Редагування готових матеріалів</li>
+        <li>Форматування документів під будь-який стандарт</li>
+      </ul>
+    </section>
+
+    <section id="pricing">
+      <h2>Ціни</h2>
+      <ul>
+        <li><b>Базовий</b> — до 5 сторінок — від 150 грн</li>
+        <li><b>Стандарт</b> — до 10 сторінок — від 250 грн</li>
+        <li><b>Поглиблений</b> — до 20 сторінок — від 400 грн</li>
+        <li><b>Терміново</b> — +30% до вартості</li>
+      </ul>
+      <div class="center">
+        <a class="btn" href="https://privatbank.ua" target="_blank">Оплатити через PrivatBank</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Контакти та оплата</h2>
+
+      <div class="card">
+        <p><b>Telegram:</b> <a href="https://t.me/senya_res45" target="_blank">@senya_res45</a></p>
+        <p><b>Телефон:</b> <a href="tel:+380682443341">+38 (068) 244-33-41</a></p>
+        <p><b>E-mail:</b> <a href="mailto:np8801047@gmail.com">np8801047@gmail.com</a></p>
+
+        <div class="center">
+          <a class="btn" href="mailto:np8801047@gmail.com?subject=Замовлення%20конспекту">Написати e-mail</a>
+          <a class="btn" href="https://t.me/senya_res45" target="_blank">Написати в Telegram</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Оплата через Monobank</h3>
+        <div class="card-number" id="cardNumber">4441 1111 6472 1106</div>
+        <div class="center">
+          <a class="btn" href="https://monobank.ua/payment-link" target="_blank">Оплатити через Monobank</a>
+          <button class="copy-btn" id="copyBtn">Скопіювати номер картки</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 NotePro — Написання конспектів</p>
+    <p class="muted">E-mail: <a href="mailto:np8801047@gmail.com">np8801047@gmail.com</a></p>
+  </footer>
+
+  <script>
+    document.getElementById('copyBtn').addEventListener('click', function(){
+      const text = document.getElementById('cardNumber').innerText.replace(/\s+/g, '');
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Номер картки скопійовано: ' + text);
+      });
+    });
+  </script>
+
+</body>
+</html>
